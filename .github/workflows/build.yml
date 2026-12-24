@@ -5,17 +5,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o bowboost.zip
+      - run: unzip -o bowboost-12111.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.10.2
+          gradle-version: 9.2.0
       - run: gradle build --stacktrace
-        working-directory: bowboost
+        working-directory: bowboost-12111
       - uses: actions/upload-artifact@v4
         with:
-          name: bowboost-jar
-          path: bowboost/build/libs/*.jar
+          name: bowboost-1.21.11
+          path: bowboost-12111/build/libs/*.jar
